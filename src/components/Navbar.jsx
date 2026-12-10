@@ -1,10 +1,9 @@
 
+import { useSelector } from "react-redux";
+
 function Navbar() {
-  const user = {
-    firstName: "Ankit",
-    lastName: "Kumar",
-    photoUrl: "https://geographyandyou.com/images/user-profile.png",
-  };
+
+  const user = useSelector((store) => store.user)
 
   return (
     <div className="navbar bg-base-200 shadow-sm px-4 md:px-8">
@@ -18,7 +17,7 @@ function Navbar() {
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-4">
+      {user && <div className="flex items-center gap-4">
 
         {/* Welcome Message */}
         <span className="hidden sm:block text-sm font-medium">
@@ -59,7 +58,7 @@ function Navbar() {
           </ul>
         </div>
 
-      </div>
+      </div>}
     </div>
   );
 }

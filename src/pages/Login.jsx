@@ -2,6 +2,9 @@
 import {  useState } from "react";
 import { Link, useNavigate } from "react-router";
 import axios  from "axios";
+import { useDispatch } from "react-redux";
+import { addUser } from "../features/userSlice";
+import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
 
@@ -11,6 +14,7 @@ const Login = () => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate()
+    const dispatch = useDispatch()
 
 
     const handleLogin = async (e) => {
@@ -21,7 +25,7 @@ const Login = () => {
         setLoading(true);
 
         const res = await axios.post(
-            "http://localhost:3000/login",
+            BASE_URL +"/login",
             {
                 emailId: emailId.trim().toLowerCase(),
                 password
@@ -31,6 +35,7 @@ const Login = () => {
             }
         );
 
+        dispatch(addUser(res.data))
         navigate("/", { replace: true });
 
     } catch (err) {
