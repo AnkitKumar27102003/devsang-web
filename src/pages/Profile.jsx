@@ -1,11 +1,11 @@
 import React from 'react'
 
-const Home = () => {
+const Profile = () => {
   return (
     <div>
-      <h1>Home Page</h1>
+      Profile
     </div>
   )
 }
 
-export default Home
+export default Profile
