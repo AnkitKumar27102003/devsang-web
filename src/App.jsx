@@ -14,25 +14,16 @@ import Profile from "./pages/Profile";
 function App() {
   return (
     <Provider store={appStore}>
-      <BrowserRouter>
-        <Routes>
-
-          <Route path="/" element={<Body />}>
-
-            {/* Public Route */}
-            <Route path="login" element={<Login />} />
-
-            {/* Protected Routes */}
-            <Route element={<ProtectedRoute />}>
-              <Route index element={<Feed />} />
-              <Route path="profile" element={<Profile />} />
+        <BrowserRouter basename="/">
+          <Routes>
+            <Route path="/" element={<Body />}>
+              <Route path="/" element={<Feed />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/profile/view" element={<Profile />} />
             </Route>
-
-          </Route>
-
-        </Routes>
-      </BrowserRouter>
-    </Provider>
+          </Routes>
+        </BrowserRouter>
+      </Provider>
   );
 }
 
