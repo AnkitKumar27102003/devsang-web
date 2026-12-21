@@ -11,6 +11,8 @@ import appStore from "./utils/appStore";
 
 import Feed from "./pages/Feed";
 import Profile from "./pages/Profile";
+import Connections from "./pages/Connections";
+import Requests from "./pages/Requests";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
                 <Route path="/feed" element={<Feed />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/profile/view" element={<Profile />} />
+                <Route path="/connections" element={<Connections />} />
+                <Route path="/requests" element={<Requests />} />
               </Route>
             </Route>
           </Routes>
