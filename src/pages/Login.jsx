@@ -1,10 +1,11 @@
 
 import {  useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import axios  from "axios";
 import { useDispatch } from "react-redux";
 import { addUser } from "../features/userSlice";
 import { BASE_URL } from "../utils/constants";
+import { apiError, readUser } from "../utils/apiResponse";
 
 const Login = () => {
 
@@ -14,6 +15,7 @@ const Login = () => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate()
+    const { state } = useLocation()
     const dispatch = useDispatch()
 
 
@@ -35,16 +37,20 @@ const Login = () => {
             }
         );
 
-        dispatch(addUser(res.data))
-        navigate("/", { replace: true });
+        let user = readUser(res.data);
+        if (!user) {
+            const profile = await axios.get(BASE_URL + "/profile/view", { withCredentials: true });
+            user = readUser(profile.data);
+        }
+        if (!user) {
+            setError("Unexpected profile response. Unable to sign in.");
+            return;
+        }
+        dispatch(addUser(user))
+        navigate("/feed", { replace: true });
 
     } catch (err) {
-        setError(
-            err.response?.data?.message ||
-            (typeof err.response?.data === "string"
-                ? err.response.data
-                : "Something went wrong. Please try again.")
-        );
+        setError(apiError(err, "Unable to sign in. Please try again."));
     } finally {
         setLoading(false);
     }
@@ -72,6 +78,12 @@ const Login = () => {
           <p className="text-center text-sm text-base-content/60 mb-4">
             Your next great connection awaits.
           </p>
+
+          {state?.registered && (
+            <div role="status" className="alert alert-success alert-soft mb-3">
+              Account created successfully! Log in to start discovering developers.
+            </div>
+          )}
 
           {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-5">

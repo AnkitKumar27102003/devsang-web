@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Route, Routes } from "react-router";
 
+import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Body from "./components/Body";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -17,9 +18,13 @@ function App() {
         <BrowserRouter basename="/">
           <Routes>
             <Route path="/" element={<Body />}>
-              <Route path="/" element={<Feed />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/profile/view" element={<Profile />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/feed" element={<Feed />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/profile/view" element={<Profile />} />
+              </Route>
             </Route>
           </Routes>
         </BrowserRouter>

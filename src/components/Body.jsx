@@ -1,35 +1,42 @@
-import { Outlet, useNavigate } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import axios from 'axios'
 import { BASE_URL } from '../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
 import { addUser } from '../features/userSlice'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { apiError, isSessionError, readUser } from '../utils/apiResponse'
 
 const Body = () => {
-    const dispatch = useDispatch();
-    const navigate = useNavigate()
-    const userData = useSelector((store) => store.user)
-
-const fetchUser = async () => {
-    if (userData) return;
-    try {
-      const res = await axios.get(BASE_URL + "/profile/view", {
-        withCredentials: true,
-      });
-      dispatch(addUser(res.data));
-    } catch (err) {
-      if (err.status === 401) {
-        navigate("/login");
-      }
-      console.error(err);
-    }
-  };
+  const dispatch = useDispatch();
+  const user = useSelector(store => store.user);
+  const { pathname } = useLocation();
+  const publicPage = pathname === "/login" || pathname === "/signup";
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetchUser();
-  }, []);
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    axios.get(BASE_URL + "/profile/view", { withCredentials: true, signal, timeout: 10000 })
+      .then(({ data }) => {
+        if (signal.aborted) return;
+        const user = readUser(data);
+        if (user) dispatch(addUser(user));
+        else setError("Unexpected profile response.");
+      })
+      .catch(err => {
+        if (!signal.aborted && !isSessionError(err)) {
+          setError(apiError(err, "Unable to restore your session."));
+        }
+      })
+      .finally(() => {
+        if (!signal.aborted) setReady(true);
+      });
+    return () => controller.abort();
+  }, [dispatch]);
 
 
   return (
@@ -37,7 +44,11 @@ const fetchUser = async () => {
       <Navbar/>
 
       <main className='flex-1'>
-        <Outlet/>
+        {!ready ? <span className="loading loading-spinner block mx-auto my-10" aria-label="Checking session" /> :
+          error && !user && !publicPage ? <div role="alert" className="alert alert-error">
+            {error}
+            <button className="btn btn-sm" onClick={() => window.location.reload()}>Retry</button>
+          </div> : <Outlet/>}
 
       </main>
 
