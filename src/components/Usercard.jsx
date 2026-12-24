@@ -90,7 +90,7 @@ const UserCard = ({ user, onAction, loading, preview = false }) => {
 
                     <button
                         disabled={loading}
-                        onClick={() => onAction("ignored", _id)}
+                        onClick={() => onAction("rejected", _id)}
                         className="btn btn-error btn-outline transition-all duration-200 active:scale-95"
                     >
                         ✕ Ignore
