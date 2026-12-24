@@ -30,10 +30,10 @@ function Navbar() {
 
       {/* Brand Logo */}
       <div className="flex-1">
-        <a className="text-lg sm:text-2xl font-bold tracking-tight cursor-pointer">
+        <Link to="/feed" className="text-lg sm:text-2xl font-bold tracking-tight cursor-pointer">
           <span className="text-primary">{"</>"}</span> devsang
           <span className="text-primary">.</span>
-        </a>
+        </Link>
       </div>
 
       {!user && (
