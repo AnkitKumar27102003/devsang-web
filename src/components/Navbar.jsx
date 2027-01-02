@@ -73,6 +73,15 @@ function Navbar() {
             <li><Link to="/profile">Profile</Link></li>
             <li><Link to="/connections">Connections</Link></li>
             <li><Link to="/requests">Requests</Link></li>
+            <li>
+                <Link to="/premium">
+                 <span className="text-warning">👑</span>
+                  Premium Membership
+                <span className="badge badge-primary badge-sm">
+                  New
+                </span>
+                </Link>
+            </li>
 
             <li className="border-t border-base-300 mt-2 pt-2">
               <button type="button" className="text-error" onClick={handleLogout}>Logout</button>

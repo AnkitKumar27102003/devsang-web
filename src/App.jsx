@@ -13,6 +13,7 @@ import Feed from "./pages/Feed";
 import Profile from "./pages/Profile";
 import Connections from "./pages/Connections";
 import Requests from "./pages/Requests";
+import Premium from "./components/premium";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
                 <Route path="/profile/view" element={<Profile />} />
                 <Route path="/connections" element={<Connections />} />
                 <Route path="/requests" element={<Requests />} />
+                <Route path="/premium" element={<Premium/>}/>
               </Route>
             </Route>
           </Routes>
